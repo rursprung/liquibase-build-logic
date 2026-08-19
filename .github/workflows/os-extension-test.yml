@@ -198,6 +198,10 @@ jobs:
         with:
           maven-version: ${{ env.MAVEN_VERSION }}
 
+      - name: Set up Docker for Integration Tests
+        if: ${{ inputs.runIntegrationTests }}
+        uses: docker/setup-docker-action@77e84dbf09b47d1e29270283c22f16145aa85ca1
+
       # `mvn help:evaluate` MUST run after Set up JDK + Set up Maven, otherwise
       # it falls back to the runner image's bundled Maven. On Windows runners
       # specifically, the bundled Maven is a recurring flake source: this step
